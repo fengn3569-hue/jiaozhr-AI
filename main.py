@@ -1,5 +1,6 @@
 import random
 import time
+import os
 
 
 class Student:
@@ -80,8 +81,8 @@ for stu in selected:
 
 
 # ===== 考场安排 =====
-exam_list = system.students[:]   # 复制列表
-random.shuffle(exam_list)        # 打乱顺序
+exam_list = system.students[:]
+random.shuffle(exam_list)
 
 now = time.strftime("%Y-%m-%d %H:%M:%S")
 
@@ -91,3 +92,19 @@ with open("考场安排表.txt", "w", encoding="utf-8") as f:
         f.write(f"{i} {stu.name} {stu.sid}\n")
 
 print("\n考场安排表已生成：考场安排表.txt")
+
+
+# ===== 生成准考证 =====
+os.makedirs("准考证", exist_ok=True)
+
+for i, stu in enumerate(exam_list, start=1):
+    filename = os.path.join("准考证", f"{i:02d}.txt")
+    with open(filename, "w", encoding="utf-8") as f:
+        f.write("人工智能编程语言考试准考证\n")
+        f.write("=========================\n")
+        f.write(f"座位号：{i}\n")
+        f.write(f"姓名：{stu.name}\n")
+        f.write(f"学号：{stu.sid}\n")
+        f.write(f"学院：{stu.college}\n")
+
+print("准考证已生成在 '准考证' 文件夹中")
