@@ -1,10 +1,13 @@
+import random
+
+
 class Student:
     def __init__(self, sid, name, gender, cls, college):
-        self.sid = sid        # 学号
-        self.name = name      # 姓名
-        self.gender = gender  # 性别
-        self.cls = cls        # 班级
-        self.college = college  # 学院
+        self.sid = sid
+        self.name = name
+        self.gender = gender
+        self.cls = cls
+        self.college = college
 
     def __str__(self):
         return f"学号:{self.sid} 姓名:{self.name} 性别:{self.gender} 班级:{self.cls} 学院:{self.college}"
@@ -12,7 +15,7 @@ class Student:
 
 class ExamSystem:
     def __init__(self):
-        self.students = []  # 用于存放 Student 对象的列表
+        self.students = []
 
     @staticmethod
     def is_number(s):
@@ -21,10 +24,9 @@ class ExamSystem:
     def load_students(self):
         try:
             with open("人工智能编程语言学生名单.txt", "r", encoding="utf-8") as f:
-                next(f)  # 跳过表头
+                next(f)
                 for line in f:
                     parts = line.strip().split()
-                    # 按顺序：序号, 姓名, 性别, 班级, 学号, 学院
                     if len(parts) == 6:
                         _, name, gender, cls, sid, college = parts
                         stu = Student(sid, name, gender, cls, college)
@@ -43,6 +45,7 @@ class ExamSystem:
 system = ExamSystem()
 system.load_students()
 
+# 查询学生
 sid = input("请输入学号：")
 stu = system.find_student(sid)
 
@@ -50,3 +53,26 @@ if stu:
     print(stu)
 else:
     print("未找到该学号学生")
+
+
+# ===== 随机点名 =====
+while True:
+    num_str = input("请输入点名人数：")
+
+    if not ExamSystem.is_number(num_str):
+        print("输入必须为数字")
+        continue
+
+    num = int(num_str)
+
+    if num > len(system.students):
+        print("人数超过学生总数！")
+        continue
+
+    break
+
+selected = random.sample(system.students, num)
+
+print("\n随机点名结果：")
+for stu in selected:
+    print(stu)
