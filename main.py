@@ -1,4 +1,5 @@
 import random
+import time
 
 
 class Student:
@@ -76,3 +77,17 @@ selected = random.sample(system.students, num)
 print("\n随机点名结果：")
 for stu in selected:
     print(stu)
+
+
+# ===== 考场安排 =====
+exam_list = system.students[:]   # 复制列表
+random.shuffle(exam_list)        # 打乱顺序
+
+now = time.strftime("%Y-%m-%d %H:%M:%S")
+
+with open("考场安排表.txt", "w", encoding="utf-8") as f:
+    f.write(f"生成时间：{now}\n")
+    for i, stu in enumerate(exam_list, start=1):
+        f.write(f"{i} {stu.name} {stu.sid}\n")
+
+print("\n考场安排表已生成：考场安排表.txt")
